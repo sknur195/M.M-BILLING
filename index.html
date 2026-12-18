@@ -941,25 +941,44 @@ async function generateAndShowPDF(markup, fileName, shareTitle, shareText){
     }
     activeBlobUrl = URL.createObjectURL(imgBlob);
 
-    // 1. SHARE BUTTON -> Uses native Web Share if available, or Android intent:// for local APK
-    $('ov_sh').onclick = async ()=>{
-      if(navigator.canShare && navigator.canShare({files:[imgFile]})){
-        try{
-          await navigator.share({files:[imgFile], title:titleStr, text:textStr});
+    // Build real PDF Blob & File on https://
+    const {jsPDF} = window.jspdf;
+    const pdfDoc = new jsPDF('p', 'mm', 'a4');
+    const pageW = 210, pageH = 297, imgW = pageW;
+    const imgH = cv.height * imgW / cv.width;
+    let heightLeft = imgH, position = 0;
+    pdfDoc.addImage(imgDataUrl, 'JPEG', 0, position, imgW, imgH);
+    heightLeft -= pageH;
+    while (heightLeft > 2) {
+      position = heightLeft - imgH;
+      pdfDoc.addPage();
+      pdfDoc.addImage(imgDataUrl, 'JPEG', 0, position, imgW, imgH);
+      heightLeft -= pageH;
+    }
+    const pdfName = String(fileName || 'Invoice').replace(/\.jpg$/i, '') + '.pdf';
+    const pdfBlob = pdfDoc.output('blob');
+    const pdfFile = new File([pdfBlob], pdfName, {type: 'application/pdf'});
+
+    if (activeBlobUrl) {
+      try { URL.revokeObjectURL(activeBlobUrl); } catch (e) {}
+    }
+    activeBlobUrl = URL.createObjectURL(pdfBlob);
+
+    // 1. SHARE BUTTON -> Shares the REAL PDF file (falls back to JPG if needed)
+    $('ov_sh').onclick = async () => {
+      if (navigator.canShare && navigator.canShare({files: [pdfFile]})) {
+        try {
+          await navigator.share({files: [pdfFile], title: pdfName});
           return;
-        }catch(e){ if(e.name==='AbortError') return; }
+        } catch (e) { if (e.name === 'AbortError') return; }
       }
-      if(navigator.share){
-        try{
-          await navigator.share({title:titleStr, text:textStr});
+      if (navigator.canShare && navigator.canShare({files: [imgFile]})) {
+        try {
+          await navigator.share({files: [imgFile], title: imgName});
           return;
-        }catch(e2){ if(e2.name==='AbortError') return; }
+        } catch (e) { if (e.name === 'AbortError') return; }
       }
-      // Android file:// WebView native Intent chooser (opens WhatsApp, Gmail/Mail, Messages directly)
-      const intentUrl = 'intent:#Intent;action=android.intent.action.SEND;type=text/plain;' +
-        'S.android.intent.extra.SUBJECT=' + encodeURIComponent(titleStr) + ';' +
-        'S.android.intent.extra.TEXT=' + encodeURIComponent(textStr) + ';end';
-      window.location.href = intentUrl;
+      alert('This WebView wrapper blocked direct file sharing. Open https://sknur195.github.io/M.M-BILLING/ in Chrome (and tap "Add to Home screen" to install it as an app) to share the real PDF directly.');
     };
 
     // 2. DOWNLOAD IMAGE BUTTON -> Saves crisp JPG directly to device storage
