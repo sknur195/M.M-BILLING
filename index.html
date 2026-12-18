@@ -986,7 +986,7 @@ async function generateAndShowPDF(markup, fileName, shareTitle, shareText){
     $('ov_dl').onclick = ()=>{
       const a = document.createElement('a');
       a.href = activeBlobUrl;
-      a.download = imgName;
+      a.download = pdfName;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
