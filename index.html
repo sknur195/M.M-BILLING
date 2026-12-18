@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M. M. AIR CONDITION - Billing</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root,html{padding-top:0 !important;margin-top:0 !important;--bg:#f3f5f9;--card:#fff;--tx:#1b2430;--mu:#6b7686;--bd:#d9dee7;--pr:#1565c0;--rd:#c62828;--gn:#2e7d32;--or:#ef6c00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151c;--card:#1a212b;--tx:#e8ecf2;--mu:#98a3b3;--bd:#2c3644;--pr:#5aa2f0;--rd:#ef6f6f;--gn:#6fcf76;--or:#ffb74d}}
+*{box-sizing:border-box}
+body{margin:0 !important;padding:0 0 82px 0 !important;background:var(--bg);color:var(--tx);font:15px system-ui,Arial,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:8px 10px}
+h2{font-size:17px;margin:8px 0}
+h3{font-size:15px;margin:6px 0 8px;color:var(--pr)}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:10px}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--bd);border-radius:7px;background:var(--bg);color:var(--tx);font:inherit;margin:3px 0 8px}
+label{font-size:12px;color:var(--mu)}
+button{background:var(--pr);color:#fff;border:0;border-radius:7px;padding:8px 11px;font:inherit;font-size:13px;cursor:pointer;margin:2px}
+button.g{background:transparent;color:var(--pr);border:1px solid var(--pr)}button.d{background:var(--rd)}button.k{background:var(--gn)}button.o{background:var(--or)}
+
+/* LOCK SCREEN OVERLAY */
+#lock_screen{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}
+.lock-card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px;width:100%;max-width:380px;box-shadow:0 8px 24px rgba(0,0,0,.15);text-align:center}
+
+/* TOP SYNC BAR */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.sync-pill{font-size:12px;padding:4px 9px;border-radius:20px;background:var(--card);border:1px solid var(--bd);color:var(--mu);display:inline-flex;align-items:center;gap:6px}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:#9e9e9e;display:inline-block}
+.sync-dot.ok{background:#2e7d32}.sync-dot.busy{background:#ef6c00}.sync-dot.err{background:#c62828}
+
+/* BOLD COLORED BOTTOM NAVIGATION BAR */
+.nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:4px;background:var(--card);border-top:2px solid var(--bd);padding:6px;z-index:20;box-shadow:0 -3px 12px rgba(0,0,0,.08)}
+.nav button{flex:1;border-radius:8px;margin:0;padding:10px 4px;font-size:13px;font-weight:800;letter-spacing:0.2px;transition:all .15s ease;border:1.5px solid transparent}
+.nav button[data-t="inv"]{color:#1565c0;background:rgba(21,101,192,.09);border-color:rgba(21,101,192,.25)}
+.nav button[data-t="inv"].on{background:#1565c0;color:#fff;border-color:#1565c0}
+.nav button[data-t="list"]{color:#00796b;background:rgba(0,121,107,.09);border-color:rgba(0,121,107,.25)}
+.nav button[data-t="list"].on{background:#00796b;color:#fff;border-color:#00796b}
+.nav button[data-t="cli"]{color:#e65100;background:rgba(230,81,0,.09);border-color:rgba(230,81,0,.25)}
+.nav button[data-t="cli"].on{background:#e65100;color:#fff;border-color:#e65100}
+.nav button[data-t="rep"]{color:#2e7d32;background:rgba(46,125,50,.09);border-color:rgba(46,125,50,.25)}
+.nav button[data-t="rep"].on{background:#2e7d32;color:#fff;border-color:#2e7d32}
+.nav button[data-t="set"]{color:#6a1b9a;background:rgba(106,27,154,.09);border-color:rgba(106,27,154,.25)}
+.nav button[data-t="set"].on{background:#6a1b9a;color:#fff;border-color:#6a1b9a}
+
+.r{display:flex;gap:6px}.r>*{flex:1}.it{display:grid;grid-template-columns:3fr 1fr 1.3fr 1.3fr;gap:4px}.it input{margin:2px 0}
+.sec{display:none}.sec.on{display:block}
+.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:3px 0}
+.pd{color:var(--rd);font-weight:700}.ok{color:var(--gn);font-weight:700}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.stat-box{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px}
+.stat-box small{display:block;color:var(--mu);font-size:11px}
+.stat-box b{font-size:14px}
+table.t{width:100%;border-collapse:collapse;font-size:13px;display:block;overflow-x:auto}.t td,.t th{border-bottom:1px solid var(--bd);padding:6px;text-align:left;white-space:nowrap}
+#pv{position:fixed;left:-9999px;top:0}
+.inv{width:794px;background:#fff;color:#111;padding:34px;font:13.5px Arial,sans-serif;min-height:1000px}
+.inv table{width:100%;border-collapse:collapse}.inv th,.inv td{border:1px solid #888;padding:6px;text-align:left}.inv th{background:#e8eef7}
+.inv .rt{text-align:right}
+.prev-img{max-height:64px;border:1px solid var(--bd);border-radius:6px;padding:4px;background:#fff;margin-top:4px;display:block}
+.ac-wrap{position:relative}
+.ac-list{position:absolute;left:0;right:0;top:100%;background:var(--card);border:1px solid var(--pr);border-radius:7px;max-height:180px;overflow-y:auto;z-index:30;box-shadow:0 4px 12px rgba(0,0,0,.15);display:none}
+.ac-item{padding:8px 10px;border-bottom:1px solid var(--bd);cursor:pointer;font-size:13px}
+.ac-item:hover{background:var(--bg)}
+.modal{display:none;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:12px}
+.modal-box{background:var(--card);border:1px solid var(--bd);border-radius:12px;width:100%;max-width:480px;max-height:88vh;overflow-y:auto;padding:14px}
+.badge{display:inline-block;padding:2px 7px;border-radius:5px;font-size:11px;font-weight:700;background:var(--bg);border:1px solid var(--bd)}
+.sec-sub{border-top:1px dashed var(--bd);margin-top:10px;padding-top:8px}
+</style>
+</head>
+<body>
+
+<!-- MANDATORY COMPANY ACCESS LOCK SCREEN -->
+<div id="lock_screen">
+  <div class="lock-card">
+    <img id="lock_logo" style="width:74px;height:74px;margin:0 auto 8px;display:block">
+    <div style="font-size:19px;font-weight:800;color:#c81e1e">M. M. AIR CONDITION</div>
+    <div style="font-size:12px;color:var(--mu);margin-bottom:14px">Authorized Staff &amp; Admin Access Only</div>
+    <div style="text-align:left">
+      <label>User ID</label>
+      <input id="l_user" placeholder="e.g. ADMIN or STAFF1" style="text-transform:uppercase">
+      <label>Security PIN</label>
+      <input id="l_pin" type="password" inputmode="numeric" placeholder="Enter PIN">
+    </div>
+    <button id="l_btn" style="width:100%;padding:11px;font-weight:700;margin-top:4px" onclick="attemptLogin()">Verify &amp; Open App</button>
+    <div id="l_msg" style="font-size:12.5px;color:var(--rd);margin-top:8px;font-weight:600"></div>
+  </div>
+</div>
+
+<div class="w" id="main_app" style="display:none">
+<div class="topbar">
+  <div class="sync-pill">
+    <span id="sdot" class="sync-dot"></span>
+    <span id="stxt">Connected</span>
+    <button class="g" style="padding:2px 7px;font-size:11px;margin:0" onclick="smartSync(true)">↻ Sync</button>
+  </div>
+  <div>
+    <span id="role_badge" class="badge" style="margin-right:4px"></span>
+    <button id="btn_top_set" style="background:#6a1b9a;font-weight:700;margin:0" onclick="document.querySelector('[data-t=set]').click()">⚙ Settings</button>
+    <button class="d" style="padding:6px 9px;font-size:12px;margin:0" onclick="logoutApp()">Lock</button>
+  </div>
+</div>
+
+<!-- 1. INVOICE TAB -->
+<div id="s_inv" class="sec on">
+<h2 id="ft">New invoice (non-GST)</h2>
+<div class="c">
+<div class="ac-wrap">
+  <label>Client name (type to search saved clients or enter new)</label>
+  <input id="c_name" placeholder="Enter or search client name" autocomplete="off" oninput="filterClientAC()" onfocus="filterClientAC()">
+  <div id="ac_box" class="ac-list"></div>
+</div>
+<label>Address</label><input id="c_addr" placeholder="Enter client address">
+<div class="r">
+  <div><label>Contact no.</label><input id="c_phone" type="tel" placeholder="Mobile number"></div>
+  <div><label>Date</label><input id="c_date" type="date"></div>
+</div>
+
+<label>Material / Parts used (item · qty · rate · amount)</label>
+<div id="rows"></div>
+<button class="g" onclick="addRow()">+ Add material item</button>
+
+<div class="sec-sub">
+  <label>Service Charge (e.g. Voltas AC, Refrigerator · qty · rate · amount)</label>
+  <div id="srows"></div>
+  <button class="g" onclick="addServiceRow()">+ Add service item</button>
+</div>
+
+<div class="sec-sub">
+  <label>Labour Charge (₹)</label>
+  <input id="labour" type="number" inputmode="decimal" placeholder="0" oninput="calc()">
+</div>
+
+<div class="row" style="margin-top:4px"><b>Total Bill: ₹<span id="tot">0</span></b></div>
+<div id="wd" style="font-size:13px;color:var(--mu);margin-bottom:6px"></div>
+<div class="r">
+  <div><label>Paid now (₹)</label><input id="paid" type="number" inputmode="decimal" placeholder="0" oninput="calc()"></div>
+  <div>
+    <label>Payment Mode</label>
+    <select id="mode">
+      <option value="Cash">Cash</option>
+      <option value="UPI">UPI</option>
+      <option value="Bank">Bank</option>
+      <option value="Cheque">Cheque</option>
+    </select>
+  </div>
+</div>
+<div class="row"><b>Balance due: ₹<span id="bal" class="pd">0</span></b></div>
+<div style="margin-top:8px">
+  <button onclick="saveInv()">Generate &amp; Share PDF</button>
+  <button class="g" onclick="resetForm()">Clear</button>
+</div>
+</div>
+</div>
+
+<!-- 2. BILLS LIST TAB -->
+<div id="s_list" class="sec">
+<h2>All bills &amp; Payment History</h2>
+<div class="r">
+  <input id="q" placeholder="Search client or invoice no…" oninput="list()">
+  <select id="so" onchange="list()">
+    <option value="n">Newest first</option>
+    <option value="o">Oldest first</option>
+    <option value="p">Pending only</option>
+  </select>
+</div>
+<div class="c row"><span>Total pending across all bills</span><b class="pd" id="allp"></b></div>
+<div id="lst"></div>
+</div>
+
+<!-- 3. CLIENTS DIRECTORY & MULTI-BILL LEDGER TAB -->
+<div id="s_cli" class="sec">
+<h2>Saved Clients &amp; Account Ledger</h2>
+<div class="c">
+  <b id="cli_form_title">+ Add / Update Saved Client</b>
+  <input type="hidden" id="cli_edit_id">
+  <div class="r" style="margin-top:6px">
+    <div><label>Client Name</label><input id="cli_name" placeholder="Client or Company Name"></div>
+    <div><label>Mobile Number</label><input id="cli_phone" type="tel" placeholder="Phone / WhatsApp"></div>
+  </div>
+  <label>Address</label><input id="cli_addr" placeholder="Full Address">
+  <button class="k" onclick="saveClientManual()">Save Client</button>
+  <button class="g" onclick="resetClientForm()">Clear</button>
+</div>
+
+<input id="cli_q" placeholder="Search saved client by name or mobile…" oninput="renderClients()">
+<div id="cli_lst"></div>
+</div>
+
+<!-- 4. REPORTS TAB -->
+<div id="s_rep" class="sec">
+<h2>Earning &amp; Spend Reports</h2>
+
+<div class="c">
+  <div class="r">
+    <div>
+      <label>Filter Period</label>
+      <select id="f_type" onchange="toggleFilterInputs();rep()">
+        <option value="month">Month-wise</option>
+        <option value="range">Date Range (From - To)</option>
+        <option value="date">Specific Date</option>
+        <option value="all">All Time</option>
+      </select>
+    </div>
+    <div id="f_mon_box">
+      <label>Select Month</label>
+      <input id="mon" type="month" oninput="rep()">
+    </div>
+    <div id="f_date_box" style="display:none">
+      <label>Select Date</label>
+      <input id="f_date" type="date" oninput="rep()">
+    </div>
+  </div>
+  <div id="f_range_box" class="r" style="display:none">
+    <div><label>From Date</label><input id="f_from" type="date" oninput="rep()"></div>
+    <div><label>To Date</label><input id="f_to" type="date" oninput="rep()"></div>
+  </div>
+  <div style="margin-top:4px">
+    <button class="k" style="width:100%;font-weight:700" onclick="exportStatementPDF()">Generate Earning &amp; Spend Statement PDF</button>
+  </div>
+</div>
+
+<div class="c">
+  <h3 style="color:var(--gn)">1. Earnings Section (Billed &amp; Received)</h3>
+  <div class="stat-grid">
+    <div class="stat-box">
+      <small>Material Billed</small>
+      <b style="color:var(--pr)" id="earn_mat">₹0</b>
+    </div>
+    <div class="stat-box">
+      <small>Service Billed</small>
+      <b style="color:var(--or)" id="earn_srv">₹0</b>
+    </div>
+    <div class="stat-box">
+      <small>Labour Billed</small>
+      <b style="color:var(--gn)" id="earn_lab">₹0</b>
+    </div>
+  </div>
+  <div id="mrep"></div>
+</div>
+
+<div class="c">
+  <h3 style="color:var(--rd)">2. Spend / Expenses Section</h3>
+  <div class="r">
+    <div>
+      <label>Filter Spend Category</label>
+      <select id="f_ecat" onchange="rep()">
+        <option value="ALL">All Spend Categories</option>
+        <option value="Salary">Salary</option>
+        <option value="Machine / spare parts">Materials / Spare Parts</option>
+        <option value="Bill / Utility">Bill / Utility</option>
+        <option value="Travel / conveyance">Travel / Conveyance</option>
+        <option value="Food">Food</option>
+        <option value="Electric">Electric</option>
+        <option value="Miscellaneous">Miscellaneous</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+  </div>
+  <div id="ecat_summary" style="margin:6px 0 10px;border-top:1px solid var(--bd);padding-top:6px"></div>
+
+  <hr style="border:0;border-top:1px solid var(--bd);margin:12px 0">
+  <b>+ Add New Spend / Expense</b>
+  <div class="r">
+    <input id="e_date" type="date">
+    <select id="e_cat">
+      <option value="Salary">Salary</option>
+      <option value="Machine / spare parts">Materials / Spare Parts</option>
+      <option value="Bill / Utility">Bill / Utility</option>
+      <option value="Travel / conveyance">Travel / Conveyance</option>
+      <option value="Food">Food</option>
+      <option value="Electric">Electric</option>
+      <option value="Miscellaneous">Miscellaneous</option>
+      <option value="Other">Other</option>
+    </select>
+  </div>
+  <div class="r">
+    <input id="e_amt" type="number" inputmode="decimal" placeholder="Amount (₹)">
+    <input id="e_note" placeholder="Note / Description">
+  </div>
+  <button class="d" onclick="addExp()">Add Spend</button>
+  <div id="elst" style="margin-top:8px"></div>
+</div>
+
+<div class="c">
+  <h3>Client-wise Summary &amp; Statements</h3>
+  <table class="t" id="cw"></table>
+</div>
+</div>
+
+<!-- 5. SETTINGS TAB -->
+<div id="s_set" class="sec">
+<h2>Staff Access Control (Admin)</h2>
+<div class="c">
+  <div style="font-size:13px;line-height:1.45">
+    This app is permanently locked to <b>M. M. AIR CONDITION</b>'s central Google Sheet. To disable any user immediately when they leave:<br>
+    1. Open your <b>MM AC Billing Backup</b> Google Sheet → click the <b>Users</b> tab.<br>
+    2. Change that user's <b>Status</b> from <b>ACTIVE</b> to <b>BLOCKED</b> (or change their PIN).<br>
+    3. Their phone will lock and wipe its local cache automatically on the next sync.
+  </div>
+</div>
+
+<div id="admin_company_box">
+  <h2>Company Settings (Admin Only)</h2>
+  <div class="c">
+    <label>Company name</label><input id="s_name">
+    <label>Tagline / Subtitle</label><input id="s_tag">
+    <label>Address</label><textarea id="s_addr" rows="2"></textarea>
+    <label>Contact number(s)</label><input id="s_phone" type="tel">
+    <label>Email (optional)</label><input id="s_email" type="email">
+    <label>Services</label><textarea id="s_serv" rows="3"></textarea>
+    <label>Bank details</label><textarea id="s_bank" rows="4"></textarea>
+    <label>Terms &amp; conditions (one per line)</label><textarea id="s_terms" rows="5"></textarea>
+
+    <label>Company Logo</label>
+    <input type="file" accept="image/*" onchange="img(this,'logo')">
+    <img id="prev_logo" class="prev-img">
+
+    <label style="margin-top:8px;display:block">UPI QR code image (optional)</label>
+    <input type="file" accept="image/*" onchange="img(this,'qr')">
+    <img id="prev_qr" class="prev-img" style="display:none">
+
+    <label style="margin-top:8px;display:block">Signature &amp; Stamp image</label>
+    <input type="file" accept="image/*" onchange="img(this,'sign')">
+    <img id="prev_sign" class="prev-img">
+
+    <label style="margin-top:8px;display:block">Additional Stamp image (optional)</label>
+    <input type="file" accept="image/*" onchange="img(this,'stamp')">
+    <img id="prev_stamp" class="prev-img" style="display:none">
+
+    <div style="margin-top:10px">
+      <button class="k" onclick="saveSet()">Save company details</button>
+      <button class="g" onclick="resetDefaults()">Reset to M. M. Air Condition Defaults</button>
+    </div>
+  </div>
+</div>
+
+<h2>Manual backup</h2>
+<div class="c">
+  <button onclick="bk()">Share / copy backup</button>
+</div>
+</div>
+</div>
+
+<!-- BOLD COLOR-CODED BOTTOM NAVIGATION -->
+<div class="nav" id="bottom_nav" style="display:none">
+  <button class="on" data-t="inv">Invoice</button>
+  <button data-t="list">Bills</button>
+  <button data-t="cli">Clients</button>
+  <button data-t="rep">Reports</button>
+  <button data-t="set" id="nav_set_btn">Settings</button>
+</div>
+
+<!-- RECEIVE PART-PAYMENT MODAL -->
+<div id="m_rcv" class="modal">
+  <div class="modal-box">
+    <h3>Receive Part / Full Payment</h3>
+    <div id="rcv_info" style="font-size:13px;margin-bottom:8px;color:var(--mu)"></div>
+    <input type="hidden" id="rcv_id">
+    <label>Payment Date</label>
+    <input id="rcv_date" type="date">
+    <label>Amount Received (₹) <button type="button" class="g" style="padding:2px 6px;font-size:11px" onclick="fillFullPending()">Fill Full Pending</button></label>
+    <input id="rcv_amt" type="number" inputmode="decimal" placeholder="Enter amount">
+    <label>Payment Method</label>
+    <select id="rcv_mode">
+      <option value="Cash">Cash</option>
+      <option value="UPI">UPI</option>
+      <option value="Bank">Bank</option>
+      <option value="Cheque">Cheque</option>
+    </select>
+    <label>Note / Reference (optional)</label>
+    <input id="rcv_note" placeholder="e.g., UTR no / Cheque no / Remark">
+    <div style="margin-top:10px;text-align:right">
+      <button class="k" onclick="confirmRcv()">Save Payment</button>
+      <button class="d" onclick="closeModal('m_rcv')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT HISTORY & CLIENT LEDGER MODAL -->
+<div id="m_hist" class="modal">
+  <div class="modal-box" style="max-width:560px">
+    <div class="row" style="align-items:center">
+      <h3 id="hist_title" style="margin:0">Payment History</h3>
+      <button class="d" onclick="closeModal('m_hist')">Close</button>
+    </div>
+    <div id="hist_body" style="margin-top:8px"></div>
+  </div>
+</div>
+
+<!-- 100% LOCAL CRISP IMAGE PREVIEW, SHARE & DOWNLOAD -->
+<div id="pv"></div>
+<div id="ov" style="display:none;position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.92);flex-direction:column">
+  <div style="padding:10px;display:flex;gap:8px;background:#1a212b;border-bottom:1px solid #333">
+    <button id="ov_sh" style="flex:1;padding:10px;font-weight:700">Share</button>
+    <button id="ov_dl" class="k" style="flex:1;padding:10px;font-weight:700">Download Image</button>
+    <button class="d" style="flex:1;padding:10px;font-weight:700" onclick="closePreviewOverlay()">Close</button>
+  </div>
+  <div style="overflow:auto;flex:1;padding:8px;text-align:center">
+    <img id="ovi" style="max-width:100%;background:#fff;border-radius:4px">
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// HARD-CODED MASTER SERVER URL (LOCKED TO M. M. AIR CONDITION GOOGLE SHEET)
+// Paste your Apps Script Web App URL between the quotes below before building APK:
+const MASTER_URL = "https://script.google.com/macros/s/AKfycbxgpOHHHmEsoxEnGZCE9t5RU2MQzYo-LrP6DxWzbwL4mpqh3iVN93tn8TnLyjmHRsKz/exec";
+// =========================================================================
+
+const $=id=>document.getElementById(id);
+
+function createDefaultLogoPNG(){
+  const c=document.createElement('canvas');
+  c.width=320;c.height=320;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle='#c81e1e';
+  ctx.beginPath();ctx.arc(160,160,152,0,Math.PI*2);ctx.fill();
+  ctx.save();
+  ctx.fillStyle='#ffffff';
+  ctx.font='900 26px Arial, sans-serif';
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  const txt='M. M. AIR CONDITION';
+  const radius=116;
+  const startAngle=-Math.PI*0.86;
+  const endAngle=-Math.PI*0.14;
+  const step=(endAngle-startAngle)/(txt.length-1);
+  for(let i=0;i<txt.length;i++){
+    const a=startAngle+i*step;
+    ctx.save();
+    ctx.translate(160+Math.cos(a)*radius,160+Math.sin(a)*radius);
+    ctx.rotate(a+Math.PI/2);
+    ctx.fillText(txt[i],0,0);
+    ctx.restore();
+  }
+  ctx.restore();
+  ctx.strokeStyle='#ffffff';
+  ctx.lineWidth=14;
+  ctx.beginPath();
+  ctx.arc(160,168,82,-Math.PI*0.38,Math.PI*0.35,true);
+  ctx.stroke();
+  ctx.fillStyle='#ffffff';
+  ctx.font='900 72px Arial Black, Arial, sans-serif';
+  ctx.textAlign='center';
+  ctx.fillText('MM',155,168);
+  ctx.font='900 68px Arial Black, Arial, sans-serif';
+  ctx.fillText('A',184,226);
+  return c.toDataURL('image/png');
+}
+
+function createDefaultSignPNG(){
+  const c=document.createElement('canvas');
+  c.width=420;c.height=165;
+  const ctx=c.getContext('2d');
+  ctx.save();
+  ctx.translate(210,82);
+  ctx.rotate(-0.03);
+  ctx.translate(-210,-82);
+  ctx.strokeStyle='#16388a';
+  ctx.lineWidth=3.5;
+  ctx.strokeRect(14,16,392,112);
+  ctx.fillStyle='#16388a';
+  ctx.font='bold 25px Georgia, "Times New Roman", serif';
+  ctx.textAlign='center';
+  ctx.fillText('M. M. AIRCONDITION',210,48);
+  ctx.font='bold 24px Georgia, "Times New Roman", serif';
+  ctx.textAlign='right';
+  ctx.fillText('Proprietor',388,112);
+  ctx.strokeStyle='#0d2b7a';
+  ctx.lineWidth=4;
+  ctx.lineCap='round';
+  ctx.lineJoin='round';
+  ctx.beginPath();
+  ctx.moveTo(42,74);
+  ctx.lineTo(58,114);
+  ctx.lineTo(68,68);
+  ctx.lineTo(84,110);
+  ctx.lineTo(96,64);
+  ctx.lineTo(110,116);
+  ctx.bezierCurveTo(85,134,48,130,52,110);
+  ctx.bezierCurveTo(56,92,108,88,125,100);
+  ctx.quadraticCurveTo(135,86,144,98);
+  ctx.quadraticCurveTo(154,84,164,96);
+  ctx.quadraticCurveTo(175,80,186,92);
+  ctx.quadraticCurveTo(198,74,212,86);
+  ctx.quadraticCurveTo(226,68,242,78);
+  ctx.quadraticCurveTo(256,64,284,56);
+  ctx.stroke();
+  ctx.lineWidth=3.5;
+  ctx.beginPath();
+  ctx.moveTo(78,142);
+  ctx.lineTo(248,76);
+  ctx.stroke();
+  ctx.restore();
+  return c.toDataURL('image/png');
+}
+
+const DEFAULT_LOGO = createDefaultLogoPNG();
+const DEFAULT_SIGN = createDefaultSignPNG();
+$('lock_logo').src = DEFAULT_LOGO;
+
+const DEFAULT_SETTINGS = {
+  name: 'M. M. AIR CONDITION',
+  tag: 'Sales & Services and Repairing Job',
+  addr: '12/H/27, Bedford Lane, Kolkata - 700 016',
+  phone: '8017028074 / 6289139046',
+  email: '',
+  serv: 'All Types Air-Condition Machine Servicing and Repairing, Refrigerators, Deep Freezer, Water Cooler, Kitchen Chimney, Induction, Washing Machine, Micro Oven Servicing & Repairing',
+  bank: 'Bank: Punjab National Bank\nA/C No.: 035605016418\nIFSC Code: PUNB0035620',
+  terms: '1. Goods once sold will not be taken back.\n2. Service warranty as per company policy only.\n3. Balance payment due within 7 days.\n4. Subject to Kolkata jurisdiction.',
+  logo: DEFAULT_LOGO,
+  sign: DEFAULT_SIGN,
+  stamp: '',
+  qr: '',
+  _ts: 0
+};
+
+let db={s:{...DEFAULT_SETTINGS},inv:[],exp:[],cli:[],del:[]},editId=null;
+let authSession = null;
+
+try{
+  const sSaved = JSON.parse(localStorage.getItem('acb_auth'));
+  if(sSaved && sSaved.u && sSaved.p) authSession = sSaved;
+  const x=JSON.parse(localStorage.getItem('acb'));
+  if(x){
+    db=x;
+    db.s = {...DEFAULT_SETTINGS, ...(db.s||{})};
+    if(!db.cli) db.cli = [];
+    if(!db.del) db.del = [];
+    if(!db.s.logo || db.s.logo.startsWith('data:image/svg')) db.s.logo = DEFAULT_LOGO;
+    if(!db.s.sign || db.s.sign.startsWith('data:image/svg')) db.s.sign = DEFAULT_SIGN;
+  }
+}catch(e){}
+
+const isAdmin = ()=> authSession && authSession.role === 'ADMIN';
+const saveLocal=()=>{try{localStorage.setItem('acb',JSON.stringify(db))}catch(e){}};
+const save=()=>{saveLocal();sched();};
+const today=()=>new Date().toISOString().slice(0,10);
+const fmtD=d=>d?d.split('-').reverse().join('/'):'';
+const n=v=>parseFloat(v)||0, fm=v=>n(v).toLocaleString('en-IN',{maximumFractionDigits:2});
+const esc=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const closeModal=id=>$(id).style.display='none';
+const uid=()=>Date.now() + '_' + Math.random().toString(36).slice(2,7);
+
+function forceRevokeAccess(reasonMsg){
+  authSession = null;
+  localStorage.removeItem('acb_auth');
+  localStorage.removeItem('acb');
+  db = {s:{...DEFAULT_SETTINGS},inv:[],exp:[],cli:[],del:[]};
+  $('main_app').style.display = 'none';
+  $('bottom_nav').style.display = 'none';
+  $('lock_screen').style.display = 'flex';
+  $('l_pin').value = '';
+  $('l_msg').textContent = reasonMsg || 'Access revoked by Admin.';
+}
+
+function unlockUI(){
+  $('lock_screen').style.display = 'none';
+  $('main_app').style.display = 'block';
+  $('bottom_nav').style.display = 'flex';
+  $('role_badge').textContent = `${authSession.u} (${authSession.role})`;
+  $('admin_company_box').style.display = isAdmin() ? 'block' : 'none';
+  $('btn_top_set').style.display = isAdmin() ? 'inline-block' : 'none';
+  $('nav_set_btn').style.display = isAdmin() ? 'block' : 'none';
+  loadSet();
+  resetForm();
+  refreshActiveView();
+}
+
+async function attemptLogin(){
+  const u = $('l_user').value.trim().toUpperCase();
+  const p = $('l_pin').value.trim();
+  if(!u || !p){ $('l_msg').textContent = 'Enter both User ID and PIN.'; return; }
+  if(!MASTER_URL || MASTER_URL.includes('PASTE_YOUR')){
+    $('l_msg').textContent = 'Admin has not configured MASTER_URL in the HTML yet.';
+    return;
+  }
+  $('l_btn').disabled = true;
+  $('l_btn').textContent = 'Verifying…';
+  $('l_msg').textContent = '';
+
+  try{
+    const url = `${MASTER_URL}${MASTER_URL.includes('?')?'&':'?'}u=${encodeURIComponent(u)}&p=${encodeURIComponent(p)}&t=${Date.now()}`;
+    const r = await fetch(url);
+    const data = await r.json();
+    if(data.blocked || !data.authOk){
+      $('l_msg').textContent = data.reason || 'Access denied.';
+    } else {
+      authSession = { u: u, p: p, role: data.role || 'STAFF' };
+      localStorage.setItem('acb_auth', JSON.stringify(authSession));
+      applySmartMerge(data);
+      unlockUI();
+      setSyncUI('ok', 'Synced · ' + new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}));
+    }
+  }catch(e){
+    $('l_msg').textContent = 'Internet connection required to verify user access.';
+  }finally{
+    $('l_btn').disabled = false;
+    $('l_btn').textContent = 'Verify & Open App';
+  }
+}
+
+function logoutApp(){
+  authSession = null;
+  localStorage.removeItem('acb_auth');
+  $('main_app').style.display = 'none';
+  $('bottom_nav').style.display = 'none';
+  $('lock_screen').style.display = 'flex';
+  $('l_pin').value = '';
+  $('l_msg').textContent = 'App locked. Enter PIN to unlock.';
+}
+
+function applySmartMerge(cloud){
+  if(!cloud || !Array.isArray(cloud.inv)) return;
+  const delSet = {};
+  (cloud.del || []).concat(db.del || []).forEach(id => { if(id != null) delSet[String(id)] = true; });
+  db.del = Object.keys(delSet).slice(-500);
+
+  const cs = cloud.s || {};
+  const ls = db.s || {};
+  db.s = (Number(ls._ts) || 0) >= (Number(cs._ts) || 0)
+    ? {...DEFAULT_SETTINGS, ...cs, ...ls}
+    : {...DEFAULT_SETTINGS, ...ls, ...cs};
+  if(!db.s.logo || db.s.logo.startsWith('data:image/svg')) db.s.logo = DEFAULT_LOGO;
+  if(!db.s.sign || db.s.sign.startsWith('data:image/svg')) db.s.sign = DEFAULT_SIGN;
+
+  const invMap = {};
+  (cloud.inv || []).forEach(inv => { if(!delSet[String(inv.id)]) invMap[String(inv.id)] = inv; });
+  (db.inv || []).forEach(lInv => {
+    const key = String(lInv.id);
+    if(delSet[key]) return;
+    const cInv = invMap[key];
+    if(!cInv){
+      invMap[key] = lInv;
+    } else {
+      const winner = (Number(lInv.upd) || Number(lInv.id) || 0) >= (Number(cInv.upd) || Number(cInv.id) || 0)
+        ? {...lInv}
+        : {...cInv};
+      const payMap = {};
+      (cInv.pay || []).concat(lInv.pay || []).forEach((p, idx) => {
+        const pid = String(p.pid || (p.date + '_' + p.amt + '_' + p.mode + '_' + (p.first ? '1' : idx)));
+        if(!delSet[pid]){
+          p.pid = pid;
+          payMap[pid] = p;
+        }
+      });
+      winner.pay = Object.values(payMap).sort((a,b) => a.date < b.date ? -1 : (a.date > b.date ? 1 : 0));
+      invMap[key] = winner;
+    }
+  });
+  db.inv = Object.values(invMap);
+
+  const expMap = {};
+  (cloud.exp || []).concat(db.exp || []).forEach(ex => {
+    const key = String(ex.id);
+    if(!delSet[key]) expMap[key] = ex;
+  });
+  db.exp = Object.values(expMap);
+
+  const cliMap = {};
+  (cloud.cli || []).concat(db.cli || []).forEach(c => {
+    if(!c.name || delSet[String(c.id)]) return;
+    const key = c.name.trim().toLowerCase();
+    if(!cliMap[key]) cliMap[key] = c;
+    else cliMap[key] = {
+      id: cliMap[key].id || c.id,
+      name: c.name.trim(),
+      phone: c.phone || cliMap[key].phone || '',
+      addr: c.addr || cliMap[key].addr || ''
+    };
+  });
+  db.cli = Object.values(cliMap);
+  syncClientsFromInvoices();
+  saveLocal();
+  refreshActiveView();
+}
+
+function refreshActiveView(){
+  if($('s_list').classList.contains('on')) list();
+  if($('s_cli').classList.contains('on')) renderClients();
+  if($('s_rep').classList.contains('on')) rep();
+  if($('s_set').classList.contains('on')) loadSet();
+}
+
+function syncClientsFromInvoices(){
+  db.inv.forEach(i=>{
+    if(!i.client) return;
+    const key=i.client.trim().toLowerCase();
+    let c=db.cli.find(x=>x.name.trim().toLowerCase()===key);
+    if(!c){
+      db.cli.push({id:uid(),name:i.client.trim(),phone:i.phone||'',addr:i.addr||''});
+    }else{
+      if(i.phone && !c.phone) c.phone=i.phone;
+      if(i.addr && !c.addr) c.addr=i.addr;
+    }
+  });
+}
+syncClientsFromInvoices();
+
+function words(x){
+  x=Math.round(x);if(!x)return'Zero';
+  const o='One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen'.split(' '),
+        t='_ _ Twenty Thirty Forty Fifty Sixty Seventy Eighty Ninety'.split(' ');
+  const b=k=>k<20?o[k-1]||'':t[Math.floor(k/10)]+(k%10?' '+o[k%10-1]:'');
+  const h=k=>(k>99?o[Math.floor(k/100)-1]+' Hundred'+(k%100?' ':''):'')+(k%100?b(k%100):'');
+  let r='';[[1e7,'Crore'],[1e5,'Lakh'],[1e3,'Thousand']].forEach(([d,nm])=>{if(x>=d){r+=h(Math.floor(x/d))+' '+nm+' ';x%=d}});
+  if(x)r+=h(x);return r.trim();
+}
+
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.nav button,.sec').forEach(e=>e.classList.remove('on'));
+  b.classList.add('on');$('s_'+b.dataset.t).classList.add('on');
+  if(b.dataset.t=='list'){list();smartPull(false);}
+  if(b.dataset.t=='cli'){renderClients();smartPull(false);}
+  if(b.dataset.t=='rep'){rep();smartPull(false);}
+  window.scrollTo(0,0);
+});
+
+function filterClientAC(){
+  const val=$('c_name').value.trim().toLowerCase();
+  const box=$('ac_box');
+  if(!db.cli.length){box.style.display='none';return;}
+  const matches=db.cli.filter(c=>!val || c.name.toLowerCase().includes(val) || (c.phone&&c.phone.includes(val)));
+  if(!matches.length || (matches.length===1 && matches[0].name.toLowerCase()===val)){
+    box.style.display='none';return;
+  }
+  box.innerHTML=matches.slice(0,8).map(c=>`<div class="ac-item" onclick="selectClientAC('${esc(c.name).replace(/'/g,"\\'")}','${esc(c.phone||'').replace(/'/g,"\\'")}','${esc(c.addr||'').replace(/'/g,"\\'")}')"><b>${esc(c.name)}</b> ${c.phone?'· '+esc(c.phone):''}<br><small style="color:var(--mu)">${esc(c.addr||'No address')}</small></div>`).join('');
+  box.style.display='block';
+}
+function selectClientAC(nm,ph,ad){
+  $('c_name').value=nm;
+  $('c_phone').value=ph;
+  $('c_addr').value=ad;
+  $('ac_box').style.display='none';
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.ac-wrap'))$('ac_box').style.display='none';});
+
+function addRow(d='',q='',r=''){
+  const e=document.createElement('div');e.className='it';
+  e.innerHTML='<input placeholder="Item / Part" value="'+esc(d).replace(/"/g,'&quot;')+'"><input type="number" inputmode="decimal" placeholder="Qty" value="'+q+'"><input type="number" inputmode="decimal" placeholder="Rate" value="'+r+'"><input readonly placeholder="Amt">';
+  e.querySelectorAll('input').forEach(i=>i.oninput=calc);
+  $('rows').appendChild(e);calc();
+}
+function items(){
+  return[...$('rows').children].map(r=>{const i=r.querySelectorAll('input');return{d:i[0].value,q:n(i[1].value),r:n(i[2].value)}}).filter(x=>x.d||x.q||x.r);
+}
+
+function addServiceRow(d='',q='',r=''){
+  const e=document.createElement('div');e.className='it';
+  e.innerHTML='<input placeholder="Service (e.g. Voltas AC)" value="'+esc(d).replace(/"/g,'&quot;')+'"><input type="number" inputmode="decimal" placeholder="Qty" value="'+q+'"><input type="number" inputmode="decimal" placeholder="Rate" value="'+r+'"><input readonly placeholder="Amt">';
+  e.querySelectorAll('input').forEach(i=>i.oninput=calc);
+  $('srows').appendChild(e);calc();
+}
+function serviceItems(){
+  return[...$('srows').children].map(r=>{const i=r.querySelectorAll('input');return{d:i[0].value,q:n(i[1].value),r:n(i[2].value)}}).filter(x=>x.d||x.q||x.r);
+}
+
+function calc(){
+  let s=0;
+  [...$('rows').children].forEach(r=>{const i=r.querySelectorAll('input'),a=n(i[1].value)*n(i[2].value);i[3].value=a||'';s+=a});
+  [...$('srows').children].forEach(r=>{const i=r.querySelectorAll('input'),a=n(i[1].value)*n(i[2].value);i[3].value=a||'';s+=a});
+  s+=n($('labour').value);
+  $('tot').textContent=fm(s);
+  $('wd').textContent=s?'Rupees '+words(s)+' Only':'';
+  $('bal').textContent=fm(s-n($('paid').value));
+}
+
+const matTot=i=>(i.items||[]).reduce((a,x)=>a+x.q*x.r,0);
+const getServiceList=i=>{
+  if(Array.isArray(i.serviceItems) && i.serviceItems.length) return i.serviceItems;
+  if(n(i.service)>0) return [{d:'Service Charge',q:1,r:n(i.service)}];
+  return [];
+};
+const srvTot=i=>getServiceList(i).reduce((a,x)=>a+x.q*x.r,0);
+const labTot=i=>n(i.labour);
+const tot=i=>matTot(i)+srvTot(i)+labTot(i);
+const rec=i=>i.pay.reduce((a,p)=>a+n(p.amt),0);
+const pend=i=>tot(i)-rec(i);
+
+function resetForm(){
+  editId=null;
+  ['c_name','c_addr','c_phone','labour','paid'].forEach(k=>$(k).value='');
+  $('c_date').value=today();
+  $('rows').innerHTML='';addRow();
+  $('srows').innerHTML='';addServiceRow();
+  $('ft').textContent='New invoice (non-GST)';calc();
+}
+
+function upsertClientFromInvoice(nm,ph,ad){
+  const key=nm.trim().toLowerCase();
+  let c=db.cli.find(x=>x.name.trim().toLowerCase()===key);
+  if(!c){
+    db.cli.push({id:uid(),name:nm.trim(),phone:ph.trim(),addr:ad.trim()});
+  }else{
+    if(ph.trim()) c.phone=ph.trim();
+    if(ad.trim()) c.addr=ad.trim();
+  }
+}
+
+async function saveInv(){
+  const it=items();
+  const sit=serviceItems();
+  const nm=$('c_name').value.trim();
+  if(!nm||(!it.length&&!sit.length&&!n($('labour').value)))return alert('Enter client name and at least one material item, service item, or labour charge');
+  let inv=editId&&db.inv.find(x=>x.id==editId);
+  const old=inv?inv.pay.filter(p=>!p.first):[];
+  const existingFirst = inv ? inv.pay.find(p=>p.first) : null;
+  const firstPid = existingFirst ? existingFirst.pid : uid();
+
+  const o={
+    id:inv?inv.id:Date.now(),
+    upd:Date.now(),
+    no:inv?inv.no:'INV-'+String((db.inv.reduce((m,x)=>Math.max(m,parseInt(String(x.no||'').replace(/\D/g,''))||0),0))+1).padStart(4,'0'),
+    date:$('c_date').value||today(),
+    client:nm,
+    addr:$('c_addr').value,
+    phone:$('c_phone').value,
+    items:it,
+    serviceItems:sit,
+    service:0,
+    labour:n($('labour').value),
+    pay:(n($('paid').value)?[{pid:firstPid,first:1,date:$('c_date').value||today(),amt:n($('paid').value),mode:$('mode').value,note:'Initial payment'}]:[]).concat(old)
+  };
+  if(inv)db.inv[db.inv.indexOf(inv)]=o;else db.inv.push(o);
+  upsertClientFromInvoice(nm,$('c_phone').value,$('c_addr').value);
+  save();resetForm();await share(o);document.querySelector('[data-t=list]').click();
+}
+
+function pdfHeaderHTML(docTitle, rightMetaHTML){
+  const s=db.s;
+  return '<div style="display:flex;gap:14px;align-items:center;border-bottom:2px solid #c81e1e;padding-bottom:10px;margin-bottom:12px">'+
+    (s.logo?'<img src="'+s.logo+'" style="height:76px;width:76px;object-fit:contain;flex-shrink:0">':'')+
+    '<div style="flex:1">'+
+      '<div style="font-size:24px;font-weight:800;color:#c81e1e;letter-spacing:0.5px">'+esc(s.name||'M. M. AIR CONDITION')+'</div>'+
+      (s.tag?'<div style="font-size:12.5px;font-weight:700;color:#1565c0;margin-bottom:2px">'+esc(s.tag)+'</div>':'')+
+      '<div style="font-size:12.5px">'+esc(s.addr).replace(/\n/g,'<br>')+'</div>'+
+      '<div style="font-size:12.5px"><b>Ph / WhatsApp:</b> '+esc(s.phone)+(s.email?' · '+esc(s.email):'')+'</div>'+
+    '</div>'+
+    '<div style="text-align:right"><b style="font-size:16px;color:#1565c0">'+docTitle+'</b><br><span style="font-size:12px">'+rightMetaHTML+'</span></div>'+
+  '</div>';
+}
+
+function pdfFooterHTML(){
+  const s=db.s;
+  return '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:24px">'+
+    '<div style="flex:1;border:1px solid #ccc;padding:8px;border-radius:6px;font-size:12px"><b>Bank Details:</b><br>'+esc(s.bank).replace(/\n/g,'<br>')+'</div>'+
+    (s.qr?'<div style="text-align:center"><img src="'+s.qr+'" style="height:95px"><br><small>Scan to pay (UPI)</small></div>':'')+
+    '<div style="text-align:center;min-width:200px">'+
+      '<div style="display:flex;justify-content:center;align-items:center;gap:6px;height:82px">'+
+        (s.stamp?'<img src="'+s.stamp+'" style="max-height:80px;max-width:105px;object-fit:contain">':'')+
+        (s.sign?'<img src="'+s.sign+'" style="max-height:82px;max-width:195px;object-fit:contain">':'')+
+      '</div>'+
+      '<div style="border-top:1px solid #555;padding-top:4px;font-size:11.5px"><b>Authorised Signatory &amp; Stamp</b></div>'+
+    '</div>'+
+  '</div>';
+}
+
+function html(i){
+  const s=db.s,P=rec(i),B=tot(i)-P;
+  const sList=getServiceList(i);
+  let rowNum=0;
+  return'<div class="inv">'+
+    '<div style="display:flex;gap:14px;align-items:center;border-bottom:2px solid #c81e1e;padding-bottom:10px">'+
+      (s.logo?'<img src="'+s.logo+'" style="height:82px;width:82px;object-fit:contain;flex-shrink:0">':'')+
+      '<div style="flex:1">'+
+        '<div style="font-size:25px;font-weight:800;color:#c81e1e;letter-spacing:0.5px">'+esc(s.name||'M. M. AIR CONDITION')+'</div>'+
+        (s.tag?'<div style="font-size:13px;font-weight:700;color:#1565c0;margin-bottom:2px">'+esc(s.tag)+'</div>':'')+
+        '<div>'+esc(s.addr).replace(/\n/g,'<br>')+'</div>'+
+        '<div><b>Ph / WhatsApp:</b> '+esc(s.phone)+(s.email?' · '+esc(s.email):'')+'</div>'+
+        '<div style="font-size:11.5px;color:#333;margin-top:3px"><b>Services:</b> '+esc(s.serv)+'</div>'+
+      '</div>'+
+    '</div>'+
+    '<div style="display:flex;justify-content:space-between;margin:14px 0">'+
+      '<div><b>Bill To:</b><br><b>'+esc(i.client)+'</b><br>'+esc(i.addr)+'<br>Ph: '+esc(i.phone)+'</div>'+
+      '<div style="text-align:right"><b style="font-size:18px;color:#1565c0">INVOICE (Non-GST)</b><br><b>No:</b> '+i.no+'<br><b>Date:</b> '+fmtD(i.date)+'</div>'+
+    '</div>'+
+    '<table><tr><th>#</th><th>Job / Service / Material Description</th><th class="rt">Qty</th><th class="rt">Rate</th><th class="rt">Amount</th></tr>'+
+    (i.items||[]).map(x=>'<tr><td>'+(++rowNum)+'</td><td>'+esc(x.d)+'</td><td class="rt">'+x.q+'</td><td class="rt">'+fm(x.r)+'</td><td class="rt">'+fm(x.q*x.r)+'</td></tr>').join('')+
+    sList.map(x=>'<tr><td>'+(++rowNum)+'</td><td>Service Charge - '+esc(x.d)+'</td><td class="rt">'+x.q+'</td><td class="rt">'+fm(x.r)+'</td><td class="rt">'+fm(x.q*x.r)+'</td></tr>').join('')+
+    (labTot(i)?'<tr><td>'+(++rowNum)+'</td><td>Labour Charge</td><td class="rt">1</td><td class="rt">'+fm(labTot(i))+'</td><td class="rt">'+fm(labTot(i))+'</td></tr>':'')+
+    '<tr><td colspan="4" class="rt"><b>Total Amount</b></td><td class="rt"><b>₹'+fm(tot(i))+'</b></td></tr>'+
+    '<tr><td colspan="4" class="rt">Received ('+(i.pay.map(p=>p.mode).filter((v,k,a)=>a.indexOf(v)==k).join('/')||'Nil')+')</td><td class="rt">₹'+fm(P)+'</td></tr>'+
+    '<tr><td colspan="4" class="rt"><b>Balance Due</b></td><td class="rt"><b>₹'+fm(B)+'</b></td></tr></table>'+
+    '<p><b>Amount in words:</b> Rupees '+words(tot(i))+' Only</p>'+
+    pdfFooterHTML()+
+    (s.terms?'<div style="margin-top:14px;font-size:11.5px;color:#333"><b>Terms &amp; Conditions:</b><br>'+esc(s.terms).replace(/\n/g,'<br>')+'</div>':'')+
+  '</div>';
+}
+
+let activeBlobUrl = null;
+function closePreviewOverlay(){
+  $('ov').style.display='none';
+  if(activeBlobUrl){
+    try{ URL.revokeObjectURL(activeBlobUrl); }catch(e){}
+    activeBlobUrl = null;
+  }
+}
+
+function buildTextSummary(i){
+  const s=db.s, sList=getServiceList(i);
+  let idx=0;
+  const lines = [
+    `*${s.name || 'M. M. AIR CONDITION'}*`,
+    `Invoice No: *${i.no}* | Date: ${fmtD(i.date)}`,
+    `Client: *${i.client}*`,
+    `-----------------------------`,
+    ...(i.items||[]).map(x=>`${++idx}. ${x.d} (${x.q} x ₹${fm(x.r)}) = ₹${fm(x.q*x.r)}`),
+    ...sList.map(x=>`${++idx}. Service Charge - ${x.d} (${x.q} x ₹${fm(x.r)}) = ₹${fm(x.q*x.r)}`),
+    ...(labTot(i) ? [`${++idx}. Labour Charge = ₹${fm(labTot(i))}`] : []),
+    `-----------------------------`,
+    `*Total Bill: ₹${fm(tot(i))}*`,
+    `Paid: ₹${fm(rec(i))} | *Balance Due: ₹${fm(pend(i))}*`,
+    `Ph: ${s.phone}`
+  ];
+  return lines.join('\n');
+}
+
+// 100% LOCAL CRISP IMAGE GENERATOR, ANDROID INTENT:// SHARE & DIRECT DEVICE DOWNLOAD
+async function generateAndShowPDF(markup, fileName, shareTitle, shareText){
+  try{
+    const imgName = String(fileName || 'Invoice').replace(/\.pdf$/i, '') + '.jpg';
+    const titleStr = shareTitle || imgName.replace('.jpg', '');
+    const textStr = shareText || titleStr;
+
+    $('pv').innerHTML = markup;
+    const el = $('pv').firstChild;
+    const cv = await html2canvas(el, {scale:2.2, backgroundColor:'#fff', useCORS:true});
+    $('pv').innerHTML = '';
+
+    const imgDataUrl = cv.toDataURL('image/jpeg', 0.96);
+    $('ovi').src = imgDataUrl;
+    $('ov').style.display = 'flex';
+
+    // Convert canvas to crisp JPG Blob & File
+    const imgBlob = await new Promise(resolve => cv.toBlob(resolve, 'image/jpeg', 0.96));
+    const imgFile = new File([imgBlob], imgName, {type:'image/jpeg'});
+
+    if(activeBlobUrl){
+      try{ URL.revokeObjectURL(activeBlobUrl); }catch(e){}
+    }
+    activeBlobUrl = URL.createObjectURL(imgBlob);
+
+    // 1. SHARE BUTTON -> Uses native Web Share if available, or Android intent:// for local APK
+    $('ov_sh').onclick = async ()=>{
+      if(navigator.canShare && navigator.canShare({files:[imgFile]})){
+        try{
+          await navigator.share({files:[imgFile], title:titleStr, text:textStr});
+          return;
+        }catch(e){ if(e.name==='AbortError') return; }
+      }
+      if(navigator.share){
+        try{
+          await navigator.share({title:titleStr, text:textStr});
+          return;
+        }catch(e2){ if(e2.name==='AbortError') return; }
+      }
+      // Android file:// WebView native Intent chooser (opens WhatsApp, Gmail/Mail, Messages directly)
+      const intentUrl = 'intent:#Intent;action=android.intent.action.SEND;type=text/plain;' +
+        'S.android.intent.extra.SUBJECT=' + encodeURIComponent(titleStr) + ';' +
+        'S.android.intent.extra.TEXT=' + encodeURIComponent(textStr) + ';end';
+      window.location.href = intentUrl;
+    };
+
+    // 2. DOWNLOAD IMAGE BUTTON -> Saves crisp JPG directly to device storage
+    $('ov_dl').onclick = ()=>{
+      const a = document.createElement('a');
+      a.href = activeBlobUrl;
+      a.download = imgName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    };
+  }catch(e){
+    alert('Could not create image: ' + e.message);
+  }
+}
+
+async function share(i){
+  const name = i.no + '-' + i.client.replace(/\W+/g,'_') + '.pdf';
+  await generateAndShowPDF(html(i), name, i.no + ' - ' + i.client, buildTextSummary(i));
+}
+
+function getFilterPeriodLabel(){
+  const ft=$('f_type').value;
+  if(ft==='all') return 'All Time Statement';
+  if(ft==='month') return 'Month: ' + $('mon').value;
+  if(ft==='date') return 'Date: ' + fmtD($('f_date').value);
+  if(ft==='range') return 'Period: ' + fmtD($('f_from').value) + ' to ' + fmtD($('f_to').value);
+  return '';
+}
+
+async function exportStatementPDF(){
+  const periodLabel = getFilterPeriodLabel();
+  const selCat = $('f_ecat').value;
+  const txns = [];
+  let totalMat=0, totalSrv=0, totalLab=0, totalBilled=0;
+
+  db.inv.forEach(i=>{
+    if(matchDateFilter(i.date)){
+      totalMat += matTot(i);
+      totalSrv += srvTot(i);
+      totalLab += labTot(i);
+      totalBilled += tot(i);
+    }
+    i.pay.forEach(p=>{
+      if(matchDateFilter(p.date)){
+        txns.push({
+          date: p.date,
+          desc: `Payment Received — ${i.client} (${i.no})${p.note ? ' · ' + p.note : ''}`,
+          mode: p.mode || 'Cash',
+          credit: n(p.amt),
+          debit: 0
+        });
+      }
+    });
+  });
+
+  const periodEx = db.exp.filter(e=>matchDateFilter(e.date) && (selCat==='ALL' || e.cat===selCat));
+  const catMap = {};
+  periodEx.forEach(e=>{
+    catMap[e.cat] = (catMap[e.cat]||0) + n(e.amt);
+    txns.push({
+      date: e.date,
+      desc: `Spend: ${e.cat}${e.note ? ' — ' + e.note : ''}`,
+      mode: e.cat,
+      credit: 0,
+      debit: n(e.amt)
+    });
+  });
+
+  txns.sort((a,b)=>a.date < b.date ? -1 : (a.date > b.date ? 1 : 0));
+
+  let runBal = 0, totCredit = 0, totDebit = 0;
+  const rowsHTML = txns.length ? txns.map((t,idx)=>{
+    totCredit += t.credit;
+    totDebit += t.debit;
+    runBal += (t.credit - t.debit);
+    return `<tr>
+      <td>${idx+1}</td>
+      <td>${fmtD(t.date)}</td>
+      <td>${esc(t.desc)}</td>
+      <td>${esc(t.mode)}</td>
+      <td class="rt" style="color:#2e7d32;font-weight:700">${t.credit ? '+₹'+fm(t.credit) : '-'}</td>
+      <td class="rt" style="color:#c62828;font-weight:700">${t.debit ? '-₹'+fm(t.debit) : '-'}</td>
+      <td class="rt"><b>₹${fm(runBal)}</b></td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="7" style="text-align:center;color:#666">No earning or spend transactions found for this period.</td></tr>';
+
+  const catSummaryRows = Object.entries(catMap).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="rt">₹${fm(v)}</td></tr>`).join('');
+
+  const statementHTML = `<div class="inv">
+    ${pdfHeaderHTML('ACCOUNT STATEMENT', `<b>${esc(periodLabel)}</b><br>Generated: ${fmtD(today())}${selCat!=='ALL'?'<br>Spend Filter: '+esc(selCat):''}`)}
+    <table style="margin-bottom:14px">
+      <tr><th colspan="2">Billed Revenue Breakdown</th><th colspan="2">Cashflow Summary</th></tr>
+      <tr><td>Material Billed</td><td class="rt"><b>₹${fm(totalMat)}</b></td><td>Total Earnings Received (Credit)</td><td class="rt" style="color:#2e7d32"><b>₹${fm(totCredit)}</b></td></tr>
+      <tr><td>Service Billed</td><td class="rt"><b>₹${fm(totalSrv)}</b></td><td>Total Spend / Expenses (Debit)</td><td class="rt" style="color:#c62828"><b>₹${fm(totDebit)}</b></td></tr>
+      <tr><td>Labour Billed</td><td class="rt"><b>₹${fm(totalLab)}</b></td><td><b>Net Cash Surplus (Credit - Debit)</b></td><td class="rt"><b>₹${fm(totCredit - totDebit)}</b></td></tr>
+      <tr><td><b>Total Billed Value</b></td><td class="rt"><b>₹${fm(totalBilled)}</b></td><td>Uncollected Billed Difference</td><td class="rt">₹${fm(totalBilled - totCredit)}</td></tr>
+    </table>
+    <div style="font-weight:700;margin:8px 0 4px;color:#1565c0">CHRONOLOGICAL EARNING &amp; SPEND LEDGER (STATEMENT)</div>
+    <table>
+      <tr><th>#</th><th>Date</th><th>Particulars / Description</th><th>Mode / Type</th><th class="rt">Credit (In)</th><th class="rt">Debit (Out)</th><th class="rt">Balance</th></tr>
+      ${rowsHTML}
+      <tr style="background:#f3f5f9"><td colspan="4" class="rt"><b>CLOSING TOTALS</b></td><td class="rt" style="color:#2e7d32"><b>₹${fm(totCredit)}</b></td><td class="rt" style="color:#c62828"><b>₹${fm(totDebit)}</b></td><td class="rt"><b>₹${fm(runBal)}</b></td></tr>
+    </table>
+    ${catSummaryRows ? `<div style="font-weight:700;margin:14px 0 4px;color:#c62828">CATEGORY-WISE SPEND BREAKDOWN</div><table style="width:55%"><tr><th>Spend Category</th><th class="rt">Amount (₹)</th></tr>${catSummaryRows}<tr><td><b>Total Spend</b></td><td class="rt"><b>₹${fm(totDebit)}</b></td></tr></table>` : ''}
+    ${pdfFooterHTML()}
+  </div>`;
+
+  const fName = `Statement-${periodLabel.replace(/[^a-zA-Z0-9]+/g,'_')}.pdf`;
+  const summaryText = `*M. M. AIR CONDITION — Account Statement*\n${periodLabel}\nTotal Billed: ₹${fm(totalBilled)}\nTotal Earnings Collected: ₹${fm(totCredit)}\nTotal Spend: ₹${fm(totDebit)}\nNet Surplus: ₹${fm(totCredit - totDebit)}`;
+  await generateAndShowPDF(statementHTML, fName, 'Earning & Spend Statement', summaryText);
+}
+
+async function exportClientStatementPDF(clientName){
+  const key = clientName.trim().toLowerCase();
+  const cObj = db.cli.find(x=>x.name.trim().toLowerCase()===key) || {name:clientName, phone:'', addr:''};
+  const bills = db.inv.filter(i=>i.client.trim().toLowerCase()===key).sort((a,b)=>a.date<b.date?-1:1);
+  if(!bills.length) return alert('No bills found for this client yet.');
+
+  const totalBilled = bills.reduce((s,i)=>s+tot(i),0);
+  const totalPaid = bills.reduce((s,i)=>s+rec(i),0);
+  const totalPend = totalBilled - totalPaid;
+
+  const entries = [];
+  bills.forEach(b=>{
+    const itemSummary = [
+      ...(b.items||[]).map(x=>`${x.d} (${x.q}x${x.r})`),
+      ...getServiceList(b).map(x=>`Srv: ${x.d} (${x.q}x${x.r})`),
+      ...(labTot(b)?[`Labour: ₹${fm(labTot(b))}`]:[])
+    ].join(', ');
+    entries.push({ date: b.date, ref: b.no, desc: `Invoice Generated${itemSummary ? ' — ' + itemSummary : ''}`, mode: 'Bill', billed: tot(b), paid: 0 });
+    (b.pay||[]).forEach(p=>{
+      entries.push({ date: p.date, ref: b.no, desc: `Payment Received${p.note ? ' (' + p.note + ')' : ''}`, mode: p.mode || 'Cash', billed: 0, paid: n(p.amt) });
+    });
+  });
+
+  entries.sort((a,b)=>a.date < b.date ? -1 : (a.date > b.date ? 1 : 0));
+
+  let runningDue = 0;
+  const stmtRows = entries.map((e,idx)=>{
+    runningDue += (e.billed - e.paid);
+    return `<tr>
+      <td>${idx+1}</td><td>${fmtD(e.date)}</td><td><b>${esc(e.ref)}</b></td><td>${esc(e.desc)}</td><td>${esc(e.mode)}</td>
+      <td class="rt">${e.billed ? '₹'+fm(e.billed) : '-'}</td>
+      <td class="rt" style="color:#2e7d32;font-weight:700">${e.paid ? '₹'+fm(e.paid) : '-'}</td>
+      <td class="rt" style="color:${runningDue>0?'#c62828':'#2e7d32'}"><b>₹${fm(runningDue)}</b></td>
+    </tr>`;
+  }).join('');
+
+  const clientPDFHTML = `<div class="inv">
+    ${pdfHeaderHTML('CLIENT LEDGER STATEMENT', `Statement Date: ${fmtD(today())}<br>Total Bills: ${bills.length}`)}
+    <div style="display:flex;justify-content:space-between;background:#f3f5f9;border:1px solid #ccc;border-radius:6px;padding:10px;margin-bottom:14px">
+      <div><b>Client Details:</b><br><span style="font-size:15px;font-weight:700">${esc(cObj.name)}</span><br>${cObj.addr ? esc(cObj.addr)+'<br>' : ''}${cObj.phone ? 'Ph: '+esc(cObj.phone) : ''}</div>
+      <div style="text-align:right"><div>Total Billed: <b>₹${fm(totalBilled)}</b></div><div>Total Received: <b style="color:#2e7d32">₹${fm(totalPaid)}</b></div><div style="font-size:15px;margin-top:4px">Net Pending Due: <b style="color:#c62828">₹${fm(totalPend)}</b></div></div>
+    </div>
+    <table>
+      <tr><th>#</th><th>Date</th><th>Bill No</th><th>Particulars</th><th>Mode</th><th class="rt">Billed (₹)</th><th class="rt">Paid (₹)</th><th class="rt">Balance Due</th></tr>
+      ${stmtRows}
+      <tr style="background:#f3f5f9"><td colspan="5" class="rt"><b>ACCOUNT TOTALS</b></td><td class="rt"><b>₹${fm(totalBilled)}</b></td><td class="rt" style="color:#2e7d32"><b>₹${fm(totalPaid)}</b></td><td class="rt" style="color:#c62828"><b>₹${fm(totalPend)}</b></td></tr>
+    </table>
+    ${pdfFooterHTML()}
+  </div>`;
+
+  const fName = `Client_Statement-${clientName.replace(/\W+/g,'_')}.pdf`;
+  const summaryText = `*M. M. AIR CONDITION — Client Statement*\nClient: *${clientName}*\nTotal Bills: ${bills.length}\nTotal Billed: ₹${fm(totalBilled)}\nTotal Paid: ₹${fm(totalPaid)}\n*Pending Balance: ₹${fm(totalPend)}*`;
+  await generateAndShowPDF(clientPDFHTML, fName, `Statement - ${clientName}`, summaryText);
+}
+
+function list(){
+  const q=$('q').value.toLowerCase();
+  const so=$('so').value;
+  let a=db.inv.filter(i=>i.client.toLowerCase().includes(q)||i.no.toLowerCase().includes(q));
+  if(so==='p') a=a.filter(i=>pend(i)>0);
+  a.sort((x,y)=>(x.date<y.date?-1:1)*(so=='o'?1:-1)||0);
+  $('allp').textContent='₹'+fm(db.inv.reduce((s,i)=>s+pend(i),0));
+  $('lst').innerHTML=a.map(i=>'<div class="c"><div class="row"><b>'+esc(i.client)+'</b><span>'+i.no+' · '+fmtD(i.date)+'</span></div><div class="row"><span>Total ₹'+fm(tot(i))+' (Mat ₹'+fm(matTot(i))+' · Srv ₹'+fm(srvTot(i))+' · Lab ₹'+fm(labTot(i))+')</span><span class="'+(pend(i)>0?'pd':'ok')+'">'+(pend(i)>0?'Pending ₹'+fm(pend(i)):'Paid')+'</span></div><div style="margin-top:4px"><button onclick="openRcv('+i.id+')" class="k">Receive</button><button onclick="openBillHistory('+i.id+')" class="o">History ('+i.pay.length+')</button><button onclick="view('+i.id+')">View / PDF</button><button class="g" onclick="ed('+i.id+')">Edit</button>'+(isAdmin()?'<button class="d" onclick="del('+i.id+')">Del</button>':'')+'</div></div>').join('')||'<div class="c">No bills found.</div>';
+}
+
+const get=id=>db.inv.find(x=>x.id==id);
+async function view(id){ await share(get(id)); }
+
+function openRcv(id){
+  const i=get(id);
+  const p=pend(i);
+  if(p<=0 && !confirm('This bill is already fully paid. Record an extra payment anyway?')) return;
+  $('rcv_id').value=id;
+  $('rcv_date').value=today();
+  $('rcv_amt').value='';
+  $('rcv_mode').value='Cash';
+  $('rcv_note').value='';
+  $('rcv_info').innerHTML=`<b>${esc(i.client)}</b> (${i.no})<br>Total Bill: ₹${fm(tot(i))} | Paid: ₹${fm(rec(i))} | <b class="pd">Pending: ₹${fm(p)}</b>`;
+  $('m_rcv').style.display='flex';
+}
+function fillFullPending(){
+  const i=get($('rcv_id').value);
+  if(i) $('rcv_amt').value=pend(i);
+}
+function confirmRcv(){
+  const id=$('rcv_id').value;
+  const i=get(id);
+  const amt=n($('rcv_amt').value);
+  if(!amt) return alert('Enter a valid amount');
+  i.pay.push({
+    pid: uid(),
+    date: $('rcv_date').value || today(),
+    amt: amt,
+    mode: $('rcv_mode').value,
+    note: $('rcv_note').value.trim()
+  });
+  i.upd = Date.now();
+  save();
+  closeModal('m_rcv');
+  list();
+  if($('s_cli').classList.contains('on')) renderClients();
+}
+
+function openBillHistory(id){
+  const i=get(id);
+  $('hist_title').textContent=`Payment History — ${i.no} (${i.client})`;
+  const rows = i.pay.length
+    ? i.pay.map((p,idx)=>`<tr><td>${idx+1}</td><td>${fmtD(p.date)}</td><td><span class="badge">${esc(p.mode)}</span></td><td><b>₹${fm(p.amt)}</b></td><td>${esc(p.note||'-')}</td><td>${isAdmin()?`<button class="d" style="padding:2px 6px;font-size:11px" onclick="delPayment(${i.id},${idx})">×</button>`:''}</td></tr>`).join('')
+    : '<tr><td colspan="6" style="color:var(--mu)">No payments recorded yet.</td></tr>';
+  $('hist_body').innerHTML=`
+    <div class="c" style="background:var(--bg)">
+      <div class="row"><span>Bill Date: <b>${fmtD(i.date)}</b></span><span>Total Bill: <b>₹${fm(tot(i))}</b></span></div>
+      <div class="row"><span>Total Paid: <b class="ok">₹${fm(rec(i))}</b></span><span>Balance Pending: <b class="pd">₹${fm(pend(i))}</b></span></div>
+    </div>
+    <table class="t">
+      <tr><th>#</th><th>Date</th><th>Method</th><th>Amount</th><th>Note</th><th></th></tr>
+      ${rows}
+    </table>
+    <div style="margin-top:10px;text-align:right">
+      <button class="k" onclick="closeModal('m_hist');openRcv(${i.id})">+ Receive Payment</button>
+    </div>`;
+  $('m_hist').style.display='flex';
+}
+function delPayment(invId,payIdx){
+  if(!isAdmin()) return alert('Only Admin can delete payment records.');
+  if(!confirm('Delete this payment entry?')) return;
+  const i=get(invId);
+  const removed = i.pay.splice(payIdx,1)[0];
+  if(removed && removed.pid) db.del.push(String(removed.pid));
+  i.upd = Date.now();
+  save();
+  openBillHistory(invId);
+  list();
+}
+
+function del(id){
+  if(!isAdmin()) return alert('Only Admin can delete bills.');
+  if(confirm('Delete this bill?')){
+    db.del.push(String(id));
+    db.inv=db.inv.filter(x=>x.id!=id);
+    save();
+    list();
+  }
+}
+
+function ed(id){
+  const i=get(id);editId=id;
+  $('c_name').value=i.client;$('c_addr').value=i.addr;$('c_phone').value=i.phone;$('c_date').value=i.date;
+  $('labour').value=i.labour||'';
+  $('rows').innerHTML='';
+  if((i.items||[]).length) i.items.forEach(x=>addRow(x.d,x.q,x.r)); else addRow();
+
+  $('srows').innerHTML='';
+  const sList=getServiceList(i);
+  if(sList.length) sList.forEach(x=>addServiceRow(x.d,x.q,x.r)); else addServiceRow();
+
+  $('paid').value=(i.pay.find(p=>p.first)||{}).amt||'';
+  $('mode').value=(i.pay.find(p=>p.first)||{}).mode||'Cash';
+  $('ft').textContent='Edit '+i.no+' (later receipts are kept)';
+  calc();document.querySelector('[data-t=inv]').click();
+}
+
+function saveClientManual(){
+  const nm=$('cli_name').value.trim();
+  const ph=$('cli_phone').value.trim();
+  const ad=$('cli_addr').value.trim();
+  const eid=$('cli_edit_id').value;
+  if(!nm) return alert('Enter client name');
+  if(eid){
+    const c=db.cli.find(x=>String(x.id)===String(eid));
+    if(c){c.name=nm;c.phone=ph;c.addr=ad;}
+  }else{
+    upsertClientFromInvoice(nm,ph,ad);
+  }
+  save();resetClientForm();renderClients();
+}
+function resetClientForm(){
+  $('cli_edit_id').value='';$('cli_name').value='';$('cli_phone').value='';$('cli_addr').value='';
+  $('cli_form_title').textContent='+ Add / Update Saved Client';
+}
+function editClient(id){
+  const c=db.cli.find(x=>String(x.id)===String(id));
+  if(!c) return;
+  $('cli_edit_id').value=c.id;$('cli_name').value=c.name;$('cli_phone').value=c.phone||'';$('cli_addr').value=c.addr||'';
+  $('cli_form_title').textContent='Edit Client: '+c.name;
+  window.scrollTo(0,0);
+}
+function quickNewBillForClient(id){
+  const c=db.cli.find(x=>String(x.id)===String(id));
+  if(!c) return;
+  resetForm();
+  $('c_name').value=c.name;$('c_phone').value=c.phone||'';$('c_addr').value=c.addr||'';
+  document.querySelector('[data-t=inv]').click();
+}
+function openClientLedger(clientName){
+  const key=clientName.trim().toLowerCase();
+  const bills=db.inv.filter(i=>i.client.trim().toLowerCase()===key).sort((a,b)=>a.date<b.date?-1:1);
+  const totalBilled=bills.reduce((s,i)=>s+tot(i),0);
+  const totalPaid=bills.reduce((s,i)=>s+rec(i),0);
+  const totalPend=totalBilled-totalPaid;
+  const safeName = esc(clientName).replace(/'/g,"\\'");
+
+  $('hist_title').textContent=`Client Ledger — ${clientName}`;
+  const billBlocks = bills.map(b=>{
+    const payRows = b.pay.length
+      ? b.pay.map(p=>`<div class="row" style="font-size:12.5px;padding-left:10px;border-left:2px solid var(--gn)"><span>${fmtD(p.date)} · <span class="badge">${esc(p.mode)}</span> ${p.note?'('+esc(p.note)+')':''}</span><b class="ok">+ ₹${fm(p.amt)}</b></div>`).join('')
+      : '<div style="font-size:12px;color:var(--mu);padding-left:10px">No payments received on this bill</div>';
+    return `<div class="c" style="margin-bottom:8px">
+      <div class="row"><b>${b.no} (${fmtD(b.date)})</b><span>Bill: <b>₹${fm(tot(b))}</b> | <span class="${pend(b)>0?'pd':'ok'}">Due: ₹${fm(pend(b))}</span></span></div>
+      ${payRows}
+      ${pend(b)>0?`<div style="margin-top:6px"><button class="k" style="padding:4px 8px;font-size:12px" onclick="closeModal('m_hist');openRcv(${b.id})">Receive Payment for ${b.no}</button></div>`:''}
+    </div>`;
+  }).join('') || '<div class="c">No bills generated for this client yet.</div>';
+
+  $('hist_body').innerHTML=`
+    <div class="c" style="background:var(--bg)">
+      <div class="row"><span>Total Bills: <b>${bills.length}</b></span><span>Total Billed: <b>₹${fm(totalBilled)}</b></span></div>
+      <div class="row"><span>Total Paid: <b class="ok">₹${fm(totalPaid)}</b></span><span>Total Pending Due: <b class="pd">₹${fm(totalPend)}</b></span></div>
+      <div style="margin-top:6px"><button style="width:100%;font-weight:700" onclick="closeModal('m_hist');exportClientStatementPDF('${safeName}')">View / Download Client Statement PDF</button></div>
+    </div>
+    ${billBlocks}`;
+  $('m_hist').style.display='flex';
+}
+function renderClients(){
+  syncClientsFromInvoices();
+  const q=$('cli_q').value.trim().toLowerCase();
+  const filtered=db.cli.filter(c=>!q || c.name.toLowerCase().includes(q) || (c.phone&&c.phone.includes(q)));
+  $('cli_lst').innerHTML=filtered.map(c=>{
+    const key=c.name.trim().toLowerCase();
+    const bills=db.inv.filter(i=>i.client.trim().toLowerCase()===key);
+    const bSum=bills.reduce((s,i)=>s+tot(i),0);
+    const pSum=bills.reduce((s,i)=>s+pend(i),0);
+    const safeName=esc(c.name).replace(/'/g,"\\'");
+    return `<div class="c">
+      <div class="row"><b>${esc(c.name)}</b><span>${esc(c.phone||'No phone')}</span></div>
+      <div style="font-size:12.5px;color:var(--mu);margin-bottom:4px">${esc(c.addr||'No address')}</div>
+      <div class="row"><span>Bills: <b>${bills.length}</b> (₹${fm(bSum)})</span><span class="${pSum>0?'pd':'ok'}">${pSum>0?'Pending ₹'+fm(pSum):'All Cleared'}</span></div>
+      <div style="margin-top:6px">
+        <button onclick="quickNewBillForClient('${c.id}')">+ New Bill</button>
+        <button class="o" onclick="openClientLedger('${safeName}')">History</button>
+        <button class="k" onclick="exportClientStatementPDF('${safeName}')">Statement PDF</button>
+        <button class="g" onclick="editClient('${c.id}')">Edit</button>
+      </div>
+    </div>`;
+  }).join('') || '<div class="c">No saved clients found.</div>';
+}
+
+function addExp(){
+  if(!n($('e_amt').value))return alert('Enter spend amount');
+  db.exp.push({id:Date.now(),date:$('e_date').value||today(),cat:$('e_cat').value,amt:n($('e_amt').value),note:$('e_note').value});
+  $('e_amt').value=$('e_note').value='';
+  save();rep();
+}
+function delExp(id){
+  if(!isAdmin()) return alert('Only Admin can delete expenses.');
+  db.del.push(String(id));
+  db.exp=db.exp.filter(x=>x.id!=id);
+  save();
+  rep();
+}
+
+function toggleFilterInputs(){
+  const ft=$('f_type').value;
+  $('f_mon_box').style.display = ft==='month' ? 'block' : 'none';
+  $('f_date_box').style.display = ft==='date' ? 'block' : 'none';
+  $('f_range_box').style.display = ft==='range' ? 'flex' : 'none';
+}
+
+function matchDateFilter(dt){
+  const ft=$('f_type').value;
+  if(ft==='all') return true;
+  if(ft==='month'){
+    const m=$('mon').value||(($('mon').value=today().slice(0,7)),today().slice(0,7));
+    return dt.startsWith(m);
+  }
+  if(ft==='date'){
+    const d=$('f_date').value||(($('f_date').value=today()),today());
+    return dt===d;
+  }
+  if(ft==='range'){
+    const fr=$('f_from').value;
+    const to=$('f_to').value;
+    if(fr && dt < fr) return false;
+    if(to && dt > to) return false;
+    return true;
+  }
+  return true;
+}
+
+function rep(){
+  if(!$('mon').value) $('mon').value=today().slice(0,7);
+  if(!$('f_date').value) $('f_date').value=today();
+  if(!$('f_from').value) $('f_from').value=today().slice(0,7)+'-01';
+  if(!$('f_to').value) $('f_to').value=today();
+
+  let totalMat=0, totalSrv=0, totalLab=0, totalBilled=0;
+  db.inv.forEach(i=>{
+    if(matchDateFilter(i.date)){
+      totalMat += matTot(i);
+      totalSrv += srvTot(i);
+      totalLab += labTot(i);
+      totalBilled += tot(i);
+    }
+  });
+  $('earn_mat').textContent='₹'+fm(totalMat);
+  $('earn_srv').textContent='₹'+fm(totalSrv);
+  $('earn_lab').textContent='₹'+fm(totalLab);
+
+  const by={Cash:0,UPI:0,Bank:0,Cheque:0};
+  let inc=0;
+  db.inv.forEach(i=>i.pay.forEach(p=>{
+    if(matchDateFilter(p.date)){
+      let mStr=String(p.mode||'Cash').toLowerCase();
+      let k='Cash';
+      if(mStr==='upi' || mStr==='online') k='UPI';
+      else if(mStr==='bank') k='Bank';
+      else if(mStr==='cheque') k='Cheque';
+      by[k]+=n(p.amt);
+      inc+=n(p.amt);
+    }
+  }));
+
+  const periodEx = db.exp.filter(e=>matchDateFilter(e.date));
+  const totalPeriodExp = periodEx.reduce((s,e)=>s+e.amt,0);
+
+  const catMap={};
+  periodEx.forEach(e=>{
+    catMap[e.cat]=(catMap[e.cat]||0)+e.amt;
+  });
+
+  const selCat=$('f_ecat').value;
+  const filteredEx = selCat==='ALL' ? periodEx : periodEx.filter(e=>e.cat===selCat);
+  const filteredExpSum = filteredEx.reduce((s,e)=>s+e.amt,0);
+
+  $('mrep').innerHTML=
+    '<div class="row" style="border-top:1px solid var(--bd);margin-top:6px;padding-top:6px"><span>Total Billed (Material + Service + Labour)</span><b>₹'+fm(totalBilled)+'</b></div>'+
+    '<div class="row"><span>Received — Cash</span><b>₹'+fm(by.Cash)+'</b></div>'+
+    '<div class="row"><span>Received — UPI</span><b>₹'+fm(by.UPI)+'</b></div>'+
+    '<div class="row"><span>Received — Bank</span><b>₹'+fm(by.Bank)+'</b></div>'+
+    '<div class="row"><span>Received — Cheque</span><b>₹'+fm(by.Cheque)+'</b></div>'+
+    '<div class="row"><span>Total Earnings Collected</span><b class="ok">₹'+fm(inc)+'</b></div>'+
+    '<div class="row"><span>Total Spend (Period)</span><b class="pd">₹'+fm(totalPeriodExp)+'</b></div>'+
+    '<div class="row" style="border-top:1px solid var(--bd);padding-top:6px"><span>Net Cash Surplus (Earnings - Spend)</span><b>₹'+fm(inc-totalPeriodExp)+'</b></div>';
+
+  const catEntries=Object.entries(catMap);
+  $('ecat_summary').innerHTML = catEntries.length
+    ? catEntries.map(([k,v])=>'<div class="row"><span>'+esc(k)+'</span><b>₹'+fm(v)+'</b></div>').join('') +
+      '<div class="row" style="border-top:1px dashed var(--bd);margin-top:4px;padding-top:4px"><b>Filtered Spend Total ('+esc(selCat)+')</b><b class="pd">₹'+fm(filteredExpSum)+'</b></div>'
+    : '<div style="font-size:13px;color:var(--mu)">No spend recorded for this filter.</div>';
+
+  $('elst').innerHTML=filteredEx.map(e=>'<div class="row" style="border-top:1px solid var(--bd);padding:5px 0"><span><b>'+fmtD(e.date)+'</b> · '+esc(e.cat)+(e.note?' ('+esc(e.note)+')':'')+'</span><span>₹'+fm(e.amt)+(isAdmin()?' <button class="d" style="padding:3px 7px" onclick="delExp('+e.id+')">×</button>':'')+'</span></div>').join('');
+
+  const c={};
+  db.inv.forEach(i=>{
+    const k=i.client.trim().toLowerCase(),o=c[k]=c[k]||{nm:i.client,b:0,Cash:0,UPI:0,Bank:0,Cheque:0,p:0};
+    o.b+=tot(i);o.p+=pend(i);
+    i.pay.forEach(p=>{
+      let mStr=String(p.mode||'Cash').toLowerCase();
+      let z='Cash';
+      if(mStr==='upi' || mStr==='online') z='UPI';
+      else if(mStr==='bank') z='Bank';
+      else if(mStr==='cheque') z='Cheque';
+      o[z]+=n(p.amt);
+    });
+  });
+  $('cw').innerHTML='<tr><th>Client</th><th>Billed</th><th>Cash</th><th>UPI</th><th>Bank</th><th>Cheque</th><th>Pending</th><th>Statement</th></tr>'+
+    Object.values(c).map(o=>'<tr><td><b>'+esc(o.nm)+'</b></td><td>'+fm(o.b)+'</td><td>'+fm(o.Cash)+'</td><td>'+fm(o.UPI)+'</td><td>'+fm(o.Bank)+'</td><td>'+fm(o.Cheque)+'</td><td class="pd">'+fm(o.p)+'</td><td><button style="padding:3px 7px;font-size:11px" onclick="exportClientStatementPDF(\''+esc(o.nm).replace(/'/g,"\\'")+'\')">PDF</button></td></tr>').join('');
+}
+
+const SK=['name','tag','addr','phone','email','serv','bank','terms'];
+function loadSet(){
+  SK.forEach(k=>$('s_'+k).value=db.s[k]!==undefined?db.s[k]:(DEFAULT_SETTINGS[k]||''));
+  if(db.s.logo){$('prev_logo').src=db.s.logo;$('prev_logo').style.display='block';}
+  if(db.s.sign){$('prev_sign').src=db.s.sign;$('prev_sign').style.display='block';}
+  if(db.s.stamp){$('prev_stamp').src=db.s.stamp;$('prev_stamp').style.display='block';}
+  if(db.s.qr){$('prev_qr').src=db.s.qr;$('prev_qr').style.display='block';}
+}
+
+function saveSet(){
+  if(!isAdmin()) return;
+  SK.forEach(k=>db.s[k]=$('s_'+k).value);
+  db.s._ts = Date.now();
+  save();
+  alert('Company details saved & syncing');
+}
+
+function resetDefaults(){
+  if(!isAdmin()) return;
+  if(!confirm('Reset company details, logo, and signature back to M. M. AIR CONDITION defaults?')) return;
+  db.s = {...DEFAULT_SETTINGS, _ts: Date.now()};
+  save();
+  loadSet();
+  alert('Default M. M. AIR CONDITION settings restored');
+}
+
+function img(el,k){
+  if(!isAdmin()) return;
+  const f=el.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    const im=new Image();
+    im.onload=()=>{
+      const sc=Math.min(1,500/Math.max(im.width,im.height)),c=document.createElement('canvas');
+      c.width=im.width*sc;c.height=im.height*sc;
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      db.s[k]=c.toDataURL('image/png');
+      db.s._ts=Date.now();
+      save();
+      loadSet();
+      alert('Image updated & syncing');
+    };
+    im.src=r.result;
+  };
+  r.readAsDataURL(f);
+}
+
+async function bk(){
+  const t=JSON.stringify(db);
+  try{
+    const f=new File([t],'mm-ac-billing-backup-'+today()+'.json',{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}
+  }catch(e){if(e.name=='AbortError')return}
+  try{
+    await navigator.clipboard.writeText(t);
+    alert('Backup copied. Paste it in WhatsApp/Gmail "notes to self" and keep it safe.');
+  }catch(e){
+    alert('Share not supported on this device');
+  }
+}
+
+var tm, isSyncing=false;
+
+function setSyncUI(state, msg){
+  const dot=$('sdot'), txt=$('stxt');
+  if(dot) dot.className='sync-dot '+(state||'');
+  if(txt) txt.textContent=msg;
+}
+
+function sched(){
+  if(!MASTER_URL || !authSession) return;
+  clearTimeout(tm);
+  tm=setTimeout(()=>smartSync(false), 1800);
+}
+
+async function smartPull(showAlert){
+  if(!MASTER_URL || !authSession || isSyncing) return;
+  isSyncing=true;
+  setSyncUI('busy','Checking updates…');
+  try{
+    const url = `${MASTER_URL}${MASTER_URL.includes('?')?'&':'?'}u=${encodeURIComponent(authSession.u)}&p=${encodeURIComponent(authSession.p)}&t=${Date.now()}`;
+    const r = await fetch(url);
+    const x = await r.json();
+    if(x && x.blocked){
+      forceRevokeAccess(x.reason);
+      return;
+    }
+    if(x && Array.isArray(x.inv)){
+      if(x.role) authSession.role = x.role;
+      applySmartMerge(x);
+      setSyncUI('ok','Synced · ' + new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}));
+      if(showAlert) alert('Latest updates pulled & merged!');
+    }
+  }catch(e){
+    setSyncUI('err','Offline (local saved)');
+  }finally{
+    isSyncing=false;
+  }
+}
+
+async function smartSync(showAlert){
+  if(!MASTER_URL || !authSession) return;
+  if(isSyncing){
+    setTimeout(()=>smartSync(showAlert), 1500);
+    return;
+  }
+  isSyncing=true;
+  setSyncUI('busy','Smart Syncing…');
+  try{
+    const getUrl = `${MASTER_URL}${MASTER_URL.includes('?')?'&':'?'}u=${encodeURIComponent(authSession.u)}&p=${encodeURIComponent(authSession.p)}&t=${Date.now()}`;
+    const rGet = await fetch(getUrl);
+    const cloudData = await rGet.json();
+    if(cloudData && cloudData.blocked){
+      forceRevokeAccess(cloudData.reason);
+      return;
+    }
+    if(cloudData && Array.isArray(cloudData.inv)){
+      applySmartMerge(cloudData);
+    }
+
+    const payload = Object.assign({}, db, { authUser: authSession.u, authPin: authSession.p });
+    const rPost = await fetch(MASTER_URL, {
+      method:'POST',
+      headers:{'Content-Type':'text/plain'},
+      body:JSON.stringify(payload)
+    });
+    const serverMerged = await rPost.json();
+    if(serverMerged && serverMerged.blocked){
+      forceRevokeAccess(serverMerged.reason);
+      return;
+    }
+    if(serverMerged && Array.isArray(serverMerged.inv)){
+      delete serverMerged.authOk;
+      delete serverMerged.role;
+      db = serverMerged;
+      if(!db.cli) db.cli=[];
+      if(!db.del) db.del=[];
+      saveLocal();
+      refreshActiveView();
+    }
+
+    setSyncUI('ok','Synced · ' + new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}));
+    if(showAlert) alert('Smart Sync completed!');
+  }catch(e){
+    setSyncUI('err','Offline (will auto-sync when online)');
+  }finally{
+    isSyncing=false;
+  }
+}
+
+$('e_date').value=today();
+
+if(authSession){
+  $('l_user').value = authSession.u;
+  unlockUI();
+  smartPull(false);
+}
+
+setInterval(()=>{ if(!document.hidden && authSession) smartPull(false); }, 30000);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && authSession) smartPull(false); });
+</script>
+</body>
+</html>
